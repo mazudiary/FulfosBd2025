@@ -63,29 +63,29 @@ function tryUnlock(){
 }
 
 /* ========== AFTER UNLOCK: show pre-intro -> countdown or main ========== */
-function openAfterUnlock(){
-  // hide gate, show pre-intro first
+function openAfterUnlock() {
   gate.classList.add('hidden');
   preIntro.classList.remove('hidden');
-  // animate heart door open
-  setTimeout(()=> {
+
+  setTimeout(() => {
     heartDoorLeft.style.transform = 'translateX(-80px) rotate(-10deg)';
     heartDoorRight.style.transform = 'translateX(80px) rotate(10deg)';
   }, 260);
-  // after brief intro show countdown screen (or directly main if today)
-  setTimeout(()=> {
+
+  setTimeout(() => {
     preIntro.classList.add('hidden');
-    // decide whether to show countdown or main
     const now = new Date();
     const target = getNextBirthday(now);
-    const isToday = (new Date().toDateString() === target.toDateString());
-    if (isToday && now < new Date(target.getFullYear(), target.getMonth(), target.getDate(), 23,59,59,999)) {
-      showMainPage();
+
+    // New condition: if today is August 21, 2025, force show the main page
+    if (now >= new Date(2025, 7, 21)) {
+      showMainPage(); // Directly show the main page
     } else {
       showCountdown();
     }
   }, 1500);
 }
+
 
 /* ========== COUNTDOWN ========== */
 let countdownInterval;
@@ -571,3 +571,4 @@ function startSadAnimation() {
     container.remove();
   }, duration * 2 + 1000);
 }
+
