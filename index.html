@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Happy Birthday Fulfos Picchi 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PASSWORD / INTRO WRAPPER -->
+  <div id="gate" class="gate">
+    <div class="gate-card" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+      <h2 id="gateTitle">A Little Secret For Fulfos</h2>
+      <p>Enter the password to open your birthday surprise ✨</p>
+      <input id="pwd" type="password" placeholder="password" aria-label="password input" />
+      <div class="gate-actions">
+        <button id="unlockBtn" class="btn">Open</button>
+      </div>
+      <p class="hint">Hint: try <strong>fulfos</strong></p>
+      <small class="error hidden" id="pwError">Wrong password — try again 💕</small>
+    </div>
+    <div class="gate-bg"></div>
+  </div>
+
+  <!-- Pre-intro (animated intro that shows after unlock) -->
+  <div id="preIntro" class="pre-intro hidden" aria-hidden="true">
+    <div class="heart-door" id="heartDoor">
+      <div class="heart-left"></div>
+      <div class="heart-right"></div>
+    </div>
+    <h2 class="pre-title">Opening a little world for Fulfos Picchi...</h2>
+  </div>
+
+  <!-- Countdown Screen -->
+  <main id="countdownScreen" class="countdown-screen hidden" aria-live="polite">
+    <div class="count-wrap">
+      <h1>Waiting to celebrate</h1>
+      <p class="small">Countdown to Fulfos' birthday — 21 August</p>
+      <div class="countdown" id="countdown">
+        <div class="count-item"><div class="num" id="days">0</div><div class="label">Days</div></div>
+        <div class="sep">:</div>
+        <div class="count-item"><div class="num" id="hours">00</div><div class="label">Hours</div></div>
+        <div class="sep">:</div>
+        <div class="count-item"><div class="num" id="minutes">00</div><div class="label">Minutes</div></div>
+        <div class="sep">:</div>
+        <div class="count-item"><div class="num" id="seconds">00</div><div class="label">Seconds</div></div>
+      </div>
+      <p class="small muted">The surprise will open automatically when time arrives 🎈</p>
+      <button id="enterEarly" class="btn subtle">Enter early (I know the secret)</button>
+    </div>
+  </main>
+
+  <!-- Celebration Modal -->
+    <div id="celebrationModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>🎉 Celebration Time! 🎉</h2>
+        <video id="boroVaiaVideo" width="320" height="180" controls>
+        <source src="assets/call_me_boro_vaia.mp4" type="video/mp4" />
+        Your browser does not support the video tag.
+        </video>
+        <p class="video-caption">Hasina o kintu desh chere cole jete hoyeche sikar na korar jonno</p>
+        <p>Can you call me boro vaia?</p>
+        <div class="modal-buttons">
+        <button id="btnYes">Yes</button>
+        <button id="btnNo">No</button>
+        </div>
+        <div id="reactionMessage"></div>
+    </div>
+    </div>
+
+
+  <!-- Main Birthday Page -->
+  <div id="mainPage" class="main-page hidden" aria-hidden="true">
+    <!-- backgrounds -->
+    <canvas id="confetti" class="bg-canvas"></canvas>
+    <canvas id="petals" class="bg-canvas"></canvas>
+
+    <!-- top -->
+    <header class="hero">
+      <div class="badge">For my sister from another blood</div>
+      <h1 id="sparkleNickname" class="sparkle-nickname" aria-label="Fulfos Picchi"></h1>
+      <p class="subtitle">To my senior bestfriend <span class="nick-mini">Fulfos Picchi</span> / <span class="nick-mini">Fulfos Apu</span></p>
+
+      <div class="intro-card">
+        <p class="sweet">You taught me how to laugh louder, love kinder, and be braver. Today the world celebrates your smile and so do I.</p>
+        <button id="openNote" class="btn">Open my personal note ✨</button>
+        <div id="note" class="note hidden">
+          <p>My dearest Fulfos,</p>
+          <p>Wherever life takes us, you are my chosen sister my mentor, my late-night confidante. May your days be warm as your heart and bright as your laughter. Happy Birthday forever and always.</p>
+          <p>With all my love, <strong>Your forever Pondit</strong></p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cake -->
+    <section class="cake-section">
+      <div class="cake-container">
+        <div class="cake" id="cake" role="button" aria-pressed="false" tabindex="0">
+          <div class="layer layer1"></div>
+          <div class="layer layer2"></div>
+          <div class="layer layer3"></div>
+          <div class="candles">
+            <div class="candle"><span class="flame" data-idx="0"></span></div>
+            <div class="candle"><span class="flame" data-idx="1"></span></div>
+            <div class="candle"><span class="flame" data-idx="2"></span></div>
+          </div>
+        </div>
+        <p class="cake-help">Click the cake to celebrate 🎉</p>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery-wrap">
+      <h2>Moments with Fulfos</h2>
+      <div id="gallery" class="gallery" aria-live="polite">
+        <!-- images: replace filenames with your files inside /assets/ -->
+        <div class="polaroid"><img src="assets/pic1.jpg" alt="Our sweetest smile"><div class="caption">Our sweetest smile</div></div>
+        <div class="polaroid"><img src="assets/pic2.jpg" alt="Unstoppable laughs"><div class="caption">Unstoppable laughs</div></div>
+        <div class="polaroid"><img src="assets/pic3.jpg" alt="Adventures together"><div class="caption">Adventures together</div></div>
+        <div class="polaroid"><img src="assets/pic4.jpg" alt="Forever sisters"><div class="caption">Forever sisters</div></div>
+      </div>
+    </section>
+
+    <!-- Gallery navigation arrows -->
+    <div class="gallery-nav">
+    <button id="prevImg" aria-label="Previous image">&lt;</button>
+    <button id="nextImg" aria-label="Next image">&gt;</button>
+    </div>
+    
+    <footer class="credits">Made with ❤️</footer>
+  </div>
+
+  <div id="heartTrail" class="heart-trail" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
